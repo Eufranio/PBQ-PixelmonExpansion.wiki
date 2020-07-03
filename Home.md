@@ -1,5 +1,20 @@
 PBQ-PixelmonExpansion is an addon for PixelBuilt-Quests that adds Pixelmon-specific tasks that you can use in quests. They can be used just like the base PBQ quests, by adding them and their config to the quest file. The quests available, and their configs and IDs, are:
 
+### Breeding (`pbq:breeding`)
+Task for breeding a poke. The modes can be set to `any` or `exact`: if set to exact, it will check the pokemon spec for that option. This task supports specifying the spec of the poke and both parents of the bred poke. 
+```
+{
+    amount=1
+    eggCheckMode=EXACT
+    eggPokemonSpec="Pikachu lvl:5"
+    id=99
+    parent1CheckMode=EXACT
+    parent1PokemonSpec="Pikachu lvl:5"
+    parent2CheckMode=ANY
+    parent2PokemonSpec=Pikachu
+}
+```
+
 ### Catching (`pbq:catching`)
 Task for catching a specific amount of pokes. If mode = "any", any pokemon will account for this, if it's specific then only pokes matching the spec will account.
 ```
@@ -51,6 +66,18 @@ Task that completes if the player has seen an pokemon of the specified species.
 {
     id=104
     species=Pikachu
+}
+```
+
+### Pokemon Fishing (`pbq:pokemon_fishing`)
+Task that completes when the player gets a Pokemon via fishing. If `mode` = `ANY`, then fishing any poke will increase the task, otherwise (`mode` = `EXACT`) the poke must match the `pokemonSpec`.
+```
+{
+    amount=1
+    id=107
+    # Pokemon check mode: "any" poke or an "exact" poke (that mets the pokemon spec)
+    mode=ANY
+    pokemonSpec="Pikachu lvl:5"
 }
 ```
 
